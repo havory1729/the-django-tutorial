@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="description" content="" />
+	<meta name="author" content="" />
+	<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width" />
+	<title>Django Tutorial</title>
+	<!--<link href="css/style.css" rel="stylesheet" />-->
+</head>
+
+<body>
+	<ul>
+		<h1>{{ question.question_text }}</h1>
+		{% for choice in question.choice_set.all %}
+			<li>
+				{{ choice.choice_text }} -- {{ choice.votes }} vote{{ choice.votes|pluralize }}
+			</li>
+		{% endfor %}
+	</ul>
+	<a href="{% url 'polls:detail' question.id %}">Vote again?</a>
+
+</body>
+
+</html>
